@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bank-blue: #0B2C5C;
+  --color-bank-gold: #C49A45;
+  --color-bank-light: #F8F9FA;
+}
+
+@layer base {
+  body {
+    direction: rtl;
+    background-color: #F8F9FA;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+  }
+}

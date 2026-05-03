@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="سند - مساعدك المالي الذكي"/>
+<title>سند | مساعدك المالي الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0B2C5C;--gold:#C49A45;--light:#F8F9FA}
+body{font-family:'Tajawal',sans-serif;background:var(--light);direction:rtl;color:#1f2937}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:100;padding:0 2rem}
+.nav-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-size:1.6rem;font-weight:800;color:var(--blue)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-links a{color:#374151;text-decoration:none;font-weight:500;transition:.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-btn{background:var(--gold);color:#fff;border:none;padding:.5rem 1.2rem;border-radius:8px;font-family:'Tajawal',sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:.2s}
+.nav-btn:hover{background:#a8832e}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:68px;display:flex;align-items:center;background:linear-gradient(135deg,#f0f4ff 0%,#fff8ee 100%)}
+.hero-inner{max-width:1200px;margin:auto;padding:3rem 2rem;display:flex;gap:4rem;align-items:center}
+.hero-text{flex:1}
+.hero-text h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--blue);line-height:1.3;margin-bottom:1.2rem}
+.hero-text h1 em{font-style:normal;color:var(--gold)}
+.hero-text p{font-size:1.1rem;color:#4b5563;line-height:1.8;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:.85rem 2rem;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 15px rgba(11,44,92,.3)}
+.btn-primary:hover{background:#071e3d;transform:translateY(-2px)}
+.btn-outline{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:.85rem 2rem;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn-outline:hover{background:#f0f4ff}
+.hero-img{flex:1;max-width:500px}
+.hero-img img{width:100%;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.15);border:4px solid #fff}
+
+/* FEATURES */
+.features{padding:5rem 2rem;background:#fff}
+.features-inner{max-width:1200px;margin:auto}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-title h2{font-size:2rem;font-weight:800;color:var(--blue);margin-bottom:.5rem}
+.section-title p{color:#6b7280;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.card{background:var(--light);border:1px solid #e5e7eb;border-radius:16px;padding:2rem;text-align:center;transition:.3s}
+.card:hover{box-shadow:0 8px 30px rgba(0,0,0,.1);transform:translateY(-4px)}
+.card-icon{width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:1.8rem}
+.card h3{font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:.6rem}
+.card p{color:#6b7280;line-height:1.7;font-size:.95rem}
+
+/* BANKS */
+.banks{padding:4rem 2rem;background:linear-gradient(135deg,var(--blue),#1a4a8a)}
+.banks-inner{max-width:1200px;margin:auto;text-align:center}
+.banks h2{font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.banks p{color:#93c5fd;margin-bottom:2.5rem}
+.bank-cards{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.bank-card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:2rem 3rem;color:#fff;cursor:pointer;transition:.3s;text-align:center}
+.bank-card:hover{background:rgba(255,255,255,.2);transform:translateY(-4px)}
+.bank-card .bank-logo{font-size:2.5rem;margin-bottom:.8rem}
+.bank-card h3{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
+.bank-card span{color:#93c5fd;font-size:.9rem}
+
+/* FOOTER */
+footer{background:#071e3d;color:#94a3b8;text-align:center;padding:1.5rem;font-size:.9rem}
+footer strong{color:var(--gold)}
+
+/* CHATBOT */
+.chat-fab{position:fixed;bottom:1.5rem;left:1.5rem;z-index:999}
+.chat-toggle{width:58px;height:58px;background:var(--blue);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1.6rem;box-shadow:0 6px 25px rgba(11,44,92,.4);transition:.2s;display:flex;align-items:center;justify-content:center;position:relative}
+.chat-toggle:hover{transform:scale(1.08)}
+.chat-badge{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font-size:.65rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chat-window{position:absolute;bottom:70px;left:0;width:360px;height:520px;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden;border:1px solid #e5e7eb;transform-origin:bottom left;transition:.25s cubic-bezier(.34,1.56,.64,1)}
+.chat-window.hidden{transform:scale(0.8) translateY(20px);opacity:0;pointer-events:none}
+.chat-window.visible{transform:scale(1) translateY(0);opacity:1}
+.chat-header{background:var(--blue);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.chat-header-info{display:flex;align-items:center;gap:.7rem}
+.chat-avatar{width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.chat-header h3{font-size:.95rem;font-weight:700;margin-bottom:2px}
+.chat-status{display:flex;align-items:center;gap:4px;font-size:.75rem;color:#93c5fd}
+.chat-dot{width:7px;height:7px;background:#22c55e;border-radius:50%}
+.chat-close{background:none;border:none;color:#fff;cursor:pointer;font-size:1.2rem;padding:.2rem;border-radius:50%;transition:.2s;line-height:1}
+.chat-close:hover{background:rgba(255,255,255,.2)}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;background:#f8fafc}
+.msg{display:flex;max-width:85%}
+.msg.user{align-self:flex-end}
+.msg.bot{align-self:flex-start}
+.bubble{padding:.7rem 1rem;border-radius:16px;font-size:.88rem;line-height:1.6;white-space:pre-line}
+.msg.bot .bubble{background:#fff;color:#1f2937;border-bottom-right-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #f0f0f0}
+.msg.user .bubble{background:var(--gold);color:#fff;border-bottom-left-radius:4px}
+.typing{display:flex;gap:4px;align-items:center;padding:.7rem 1rem;background:#fff;border-radius:16px;border-bottom-right-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);width:fit-content}
+.typing span{width:8px;height:8px;background:#9ca3af;border-radius:50%;animation:bounce .9s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+.quick-replies{padding:.6rem 1rem;display:flex;gap:.5rem;overflow-x:auto;flex-shrink:0;border-top:1px solid #f3f4f6;background:#fff}
+.quick-replies::-webkit-scrollbar{display:none}
+.qr-btn{background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:20px;padding:.3rem .9rem;font-family:'Tajawal',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s;flex-shrink:0}
+.qr-btn:hover{background:var(--blue);color:#fff}
+.chat-input-area{padding:.75rem 1rem;background:#fff;border-top:1px solid #f3f4f6;display:flex;gap:.6rem;flex-shrink:0}
+.chat-input{flex:1;background:#f3f4f6;border:none;border-radius:25px;padding:.55rem 1rem;font-family:'Tajawal',sans-serif;font-size:.9rem;outline:none;direction:rtl}
+.chat-input:focus{box-shadow:0 0 0 2px rgba(11,44,92,.2)}
+.chat-send{background:var(--blue);color:#fff;border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;transition:.2s;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.chat-send:hover{background:#071e3d}
+.chat-send:disabled{opacity:.5;cursor:not-allowed}
+
+/* CALCULATOR */
+.calc-box{margin-top:.8rem;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:.9rem}
+.calc-title{display:flex;align-items:center;gap:.4rem;color:var(--blue);font-weight:700;font-size:.85rem;margin-bottom:.7rem}
+.calc-input,.calc-select{width:100%;padding:.45rem .7rem;border:1px solid #d1d5db;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:.85rem;margin-bottom:.5rem;outline:none;text-align:right;background:#fff}
+.calc-btn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:.5rem;font-family:'Tajawal',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s}
+.calc-btn:hover{background:#071e3d}
+.calc-result{margin-top:.6rem;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.5rem;text-align:center;color:#166534;font-weight:700;font-size:.9rem}
+
+@media(max-width:768px){
+.hero-inner{flex-direction:column;text-align:center}
+.hero-img{max-width:100%;width:100%}
+.hero-btns{justify-content:center}
+.bank-cards{flex-direction:column;align-items:center}
+.chat-window{width:310px}
+.nav-links a{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">🏛️ <span>سند</span></div>
+    <div class="nav-links">
+      <a href="#">الرئيسية</a>
+      <a href="#features">خدماتنا</a>
+      <a href="#banks">البنوك</a>
+      <button class="nav-btn" onclick="openChat()">تحدث مع سند</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>مستشارك المالي الذكي<br><em>سند</em> في كل خطوة</h1>
+      <p>نحن هنا لتقديم أفضل الاستشارات المالية الخاصة بالبنك الأهلي المصري وبنك مصر، لمساعدتك في اتخاذ قرارات مالية سليمة ومدروسة.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openChat()">ابدأ المحادثة الآن 💬</button>
+        <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">اكتشف خدماتنا</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="مستشار مالي" onerror="this.src='https://placehold.co/600x400/0B2C5C/white?text=سند'"/>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="section-title">
+      <h2>خدمات صممت لراحتك</h2>
+      <p>كل ما تحتاجه لإدارة أموالك بذكاء في مكان واحد</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>مساعد ذكي 24/7</h3>
+        <p>تحدث مع سند في أي وقت للإجابة على استفساراتك المصرفية فوراً</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧮</div>
+        <h3>حاسبة العوائد</h3>
+        <p>احسب أرباح شهادات الاستثمار بسهولة مع أداة تفاعلية مدمجة</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>بنوك وطنية موثوقة</h3>
+        <p>معلومات دقيقة عن البنك الأهلي المصري وبنك مصر</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>أمان وخصوصية</h3>
+        <p>استشاراتك بأمان تام مع الحفاظ على سرية معلوماتك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANKS -->
+<section class="banks" id="banks">
+  <div class="banks-inner">
+    <h2>البنوك الشريكة</h2>
+    <p>نقدم معلومات موثوقة لأعرق البنوك المصرية</p>
+    <div class="bank-cards">
+      <div class="bank-card" onclick="sendQuickReply('البنك الأهلي المصري')">
+        <div class="bank-logo">🏦</div>
+        <h3>البنك الأهلي المصري</h3>
+        <span>nbe.com.eg</span>
+      </div>
+      <div class="bank-card" onclick="sendQuickReply('بنك مصر')">
+        <div class="bank-logo">🏦</div>
+        <h3>بنك مصر</h3>
+        <span>banquemisr.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>جميع الحقوق محفوظة &copy; 2025 <strong>سند</strong> — مساعدك المالي الذكي</p>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chat-fab">
+  <div class="chat-window hidden" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <h3>المساعد المالي سند</h3>
+          <div class="chat-status"><span class="chat-dot"></span> متصل الآن</div>
+        </div>
+      </div>
+      <button class="chat-close" onclick="closeChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="quick-replies" id="quickReplies">
+      <button class="qr-btn" onclick="sendQuickReply('شهادات الاستثمار')">شهادات الاستثمار</button>
+      <button class="qr-btn" onclick="sendQuickReply('القروض')">القروض</button>
+      <button class="qr-btn" onclick="sendQuickReply('البنك الأهلي المصري')">البنك الأهلي</button>
+      <button class="qr-btn" onclick="sendQuickReply('بنك مصر')">بنك مصر</button>
+    </div>
+    <div class="chat-input-area">
+      <input class="chat-input" id="chatInput" placeholder="اكتب استفسارك هنا..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+      <button class="chat-send" id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+  <button class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+    <span id="toggleIcon">💬</span>
+    <span class="chat-badge" id="chatBadge">1</span>
+  </button>
+</div>
+
+<script>
+const BLUE='#0B2C5C', GOLD='#C49A45';
+let isOpen=false;
+
+function openChat(){
+  document.getElementById('chatWindow').classList.remove('hidden');
+  document.getElementById('chatWindow').classList.add('visible');
+  document.getElementById('toggleIcon').textContent='✕';
+  document.getElementById('chatBadge').style.display='none';
+  isOpen=true;
+}
+function closeChat(){
+  document.getElementById('chatWindow').classList.remove('visible');
+  document.getElementById('chatWindow').classList.add('hidden');
+  document.getElementById('toggleIcon').textContent='💬';
+  isOpen=false;
+}
+function toggleChat(){ isOpen ? closeChat() : openChat(); }
+
+function addMessage(text, sender, hasCalc=false){
+  const msgs=document.getElementById('chatMessages');
+  const wrap=document.createElement('div');
+  wrap.className='msg '+sender;
+  const bubble=document.createElement('div');
+  bubble.className='bubble';
+  bubble.textContent=text;
+  if(hasCalc){
+    bubble.appendChild(buildCalc());
+  }
+  wrap.appendChild(bubble);
+  msgs.appendChild(wrap);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function buildCalc(){
+  const box=document.createElement('div');
+  box.className='calc-box';
+  box.innerHTML=`
+    <div class="calc-title">🧮 حاسبة العوائد</div>
+    <input class="calc-input" type="number" placeholder="المبلغ بالجنيه" id="calcAmount"/>
+    <select class="calc-select" id="calcRate">
+      <option value="27">27% سنوياً (نهاية المدة)</option>
+      <option value="23.5">23.5% سنوياً (شهري)</option>
+      <option value="22">22% (ربع سنوي)</option>
+    </select>
+    <button class="calc-btn" onclick="calcProfit(this)">احسب الأرباح</button>
+    <div class="calc-result" id="calcRes" style="display:none"></div>
+  `;
+  return box;
+}
+
+function calcProfit(btn){
+  const box=btn.closest('.calc-box');
+  const amount=parseFloat(box.querySelector('#calcAmount').value);
+  const rate=parseFloat(box.querySelector('#calcRate').value);
+  const res=box.querySelector('#calcRes');
+  if(!isNaN(amount) && amount>0){
+    const profit=(amount*rate/100).toLocaleString('ar-EG');
+    res.style.display='block';
+    res.textContent='الربح السنوي: '+profit+' ج.م';
+  }
+}
+
+function showTyping(){
+  const msgs=document.getElementById('chatMessages');
+  const t=document.createElement('div');
+  t.className='msg bot';
+  t.id='typing';
+  t.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(t);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){
+  const t=document.getElementById('typing');
+  if(t) t.remove();
+}
+
+function getReply(text){
+  const t=text.toLowerCase();
+  if(t.includes('شهادات')||t.includes('شهادة')||t.includes('استثمار'))
+    return {text:'🏦 شهادات الاستثمار المتاحة:\n• 27% سنوياً (نهاية المدة - 3 سنوات)\n• 23.5% سنوياً (عائد شهري)\n• 22% (عائد ربع سنوي)\n\nاستخدم الحاسبة لمعرفة أرباحك:', hasCalc:true};
+  if(t.includes('قروض')||t.includes('قرض')||t.includes('تمويل'))
+    return {text:'💳 خدمات التمويل المتاحة:\n• قروض شخصية حتى 5 مليون ج.م\n• تمويل سيارات بأسعار منافسة\n• قروض عقارية حتى 20 سنة\n• تمويل المشاريع والأعمال\n\nتواصل مع البنك للتفاصيل.'};
+  if(t.includes('الأهلي')||t.includes('nbe'))
+    return {text:'🏛️ البنك الأهلي المصري:\n• الموقع: nbe.com.eg\n• خط العملاء: 19623\n• خدمة NBE Mobile Banking متاحة\n• أعرق البنوك في مصر منذ 1898'};
+  if(t.includes('بنك مصر')||t.includes('banque misr'))
+    return {text:'🏛️ بنك مصر:\n• الموقع: banquemisr.com\n• خط العملاء: 19888\n• تطبيق Banque Misr متاح\n• رائد الخدمات الرقمية في مصر'};
+  if(t.includes('فائدة')||t.includes('عائد')||t.includes('ربح'))
+    return {text:'📊 أعلى عوائد متاحة:\n• 27% سنوياً (نهاية المدة)\n• 23.5% سنوياً (شهري)\n\nهل تريد حساب أرباحك؟', hasCalc:true};
+  if(t.includes('مرحب')||t.includes('أهلا')||t.includes('هاي')||t.includes('هلو'))
+    return {text:'أهلاً وسهلاً! 👋\nأنا سند، مساعدك المالي.\nيمكنني مساعدتك في:\n• شهادات الاستثمار\n• القروض والتمويل\n• البنك الأهلي وبنك مصر'};
+  return {text:'شكراً لتواصلك! 😊\nاستفسر عن:\n• 📜 شهادات الاستثمار\n• 💳 القروض\n• 🏛️ البنك الأهلي\n• 🏛️ بنك مصر'};
+}
+
+function sendMessage(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text) return;
+  addMessage(text,'user');
+  input.value='';
+  document.getElementById('sendBtn').disabled=true;
+  showTyping();
+  setTimeout(()=>{
+    removeTyping();
+    const reply=getReply(text);
+    addMessage(reply.text,'bot',reply.hasCalc||false);
+    document.getElementById('sendBtn').disabled=false;
+  },1200);
+}
+
+function sendQuickReply(text){
+  if(!isOpen) openChat();
+  setTimeout(()=>{
+    addMessage(text,'user');
+    showTyping();
+    setTimeout(()=>{
+      removeTyping();
+      const reply=getReply(text);
+      addMessage(reply.text,'bot',reply.hasCalc||false);
+    },1200);
+  },300);
+}
+
+// Init welcome message
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    addMessage('مرحباً بك! 👋\nأنا سند، مساعدك المالي الذكي.\nاضغط على إحدى الأزرار السريعة أو اكتب استفسارك مباشرة 🏦','bot');
+  },400);
+});
+</script>
+</body>
+</html>
